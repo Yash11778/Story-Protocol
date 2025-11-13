@@ -1,0 +1,11 @@
+{
+  "name": "audiobook-story-protocol-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "setup": "powershell -ExecutionPolicy Bypass -File ./setup.ps1",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd Frontend && npm run dev",
+    "install:all": "cd backend && npm install && cd ../Frontend && npm install"
+  }
+}
