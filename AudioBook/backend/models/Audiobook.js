@@ -92,12 +92,16 @@ const audiobookSchema = new mongoose.Schema({
     default: false
   },
   price: {
-    type: Number,
-    default: 0
+    type: String,
+    default: '0.001'
+  },
+  forSale: {
+    type: Boolean,
+    default: false
   },
   currency: {
     type: String,
-    default: 'USD'
+    default: 'ETH'
   },
   
   // AI Generated Metadata

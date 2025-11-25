@@ -14,13 +14,16 @@ module.exports = {
     },
   },
   networks: {
-    // Story Protocol Odyssey Testnet
+    // Story Protocol Odyssey Testnet (1516) - DEPRECATED, use Aeneid instead
     odyssey: {
-      url: process.env.STORY_PROTOCOL_RPC_URL || "https://odyssey.storyrpc.io",
-      chainId: 1516,
+      url: process.env.STORY_PROTOCOL_RPC_URL || "https://aeneid.storyrpc.io",
+      chainId: 1315, // Aeneid testnet chain ID
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
       timeout: 120000,
       gasPrice: "auto",
+      httpHeaders: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      }
     },
     // Local development
     hardhat: {

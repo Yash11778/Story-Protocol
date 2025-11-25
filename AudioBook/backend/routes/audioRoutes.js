@@ -170,7 +170,13 @@ router.get('/', async (req, res) => {
   try {
     const { genre, page = 1, limit = 20 } = req.query;
     
-    const filter = { isPublished: true };
+    // Include both published audiobooks AND audiobooks listed for sale
+    const filter = { 
+      $or: [
+        { isPublished: true },
+        { forSale: true }
+      ]
+    };
     if (genre) filter.genre = genre;
 
     console.log('🔍 Fetching audiobooks with filter:', filter);
@@ -182,7 +188,7 @@ router.get('/', async (req, res) => {
 
     const total = await Audiobook.countDocuments(filter);
 
-    console.log(`✅ Found ${audiobooks.length} published audiobooks (total: ${total})`);
+    console.log(`✅ Found ${audiobooks.length} audiobooks (total: ${total})`);
     
     // Log wallet addresses to verify different creators
     const creators = [...new Set(audiobooks.map(ab => ab.walletAddress))];
@@ -203,11 +209,19 @@ router.get('/', async (req, res) => {
 // Update audiobook metadata
 router.put('/:id', async (req, res) => {
   try {
-    const { title, description, genre, tags } = req.body;
+    const { title, description, genre, tags, price, forSale } = req.body;
+    
+    const updateData = {};
+    if (title !== undefined) updateData.title = title;
+    if (description !== undefined) updateData.description = description;
+    if (genre !== undefined) updateData.genre = genre;
+    if (tags !== undefined) updateData.tags = tags;
+    if (price !== undefined) updateData.price = price;
+    if (forSale !== undefined) updateData.forSale = forSale;
     
     const audiobook = await Audiobook.findByIdAndUpdate(
       req.params.id,
-      { title, description, genre, tags },
+      updateData,
       { new: true }
     );
 
@@ -217,7 +231,7 @@ router.put('/:id', async (req, res) => {
 
     res.json({ 
       success: true,
-      message: 'Metadata updated successfully!',
+      message: 'Audiobook updated successfully!',
       audiobook 
     });
   } catch (error) {

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useWalletStore } from '../store/walletStore'
-import { Wallet, Music, Home, Upload, Library, Sparkles } from 'lucide-react'
+import { Wallet, Music, Home, Upload, Library, Sparkles, DollarSign } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 export default function Navbar() {
@@ -43,6 +43,7 @@ export default function Navbar() {
             <>
               <NavLink to="/upload" icon={<Upload size={18} />} text="Upload" />
               <NavLink to="/my-audiobooks" icon={<Music size={18} />} text="My Audiobooks" />
+              <NavLink to="/sell" icon={<DollarSign size={18} />} text="Sell" />
             </>
           )}
         </div>

@@ -7,6 +7,7 @@ import MyAudiobooksPage from './pages/MyAudiobooksPage'
 import ExplorePage from './pages/ExplorePage'
 import MarketplacePage from './pages/MarketplacePage'
 import AudiobookDetailPage from './pages/AudiobookDetailPage'
+import SellPage from './pages/SellPage'
 import StoryMateChat from './components/StoryMateChat'
 import { useWalletStore } from './store/walletStore'
 
@@ -25,6 +26,7 @@ function App() {
           <Route path="/my-audiobooks" element={<MyAudiobooksPage />} />
           <Route path="/explore" element={<ExplorePage />} />
           <Route path="/marketplace" element={<MarketplacePage />} />
+          <Route path="/sell" element={<SellPage />} />
           <Route path="/audiobook/:id" element={<AudiobookDetailPage />} />
         </Routes>
       </main>

@@ -10,9 +10,14 @@ async function main() {
   const balance = await hre.ethers.provider.getBalance(deployer.address);
   console.log("💰 Account balance:", hre.ethers.formatEther(balance), "IP\n");
 
-  // Story Protocol contract addresses on Odyssey Testnet
-  const IP_ASSET_REGISTRY = process.env.IP_ASSET_REGISTRY || "0x1a9d0d28a0422F26D31Be72Edc6f13ea4371E11B";
-  const LICENSING_MODULE = process.env.LICENSING_MODULE || "0x5a7D9Fa17DE09350F481A53B470D798c1c1bab89";
+  // Story Protocol contract addresses on Aeneid Testnet (Chain ID 1315)
+  const IP_ASSET_REGISTRY = process.env.IP_ASSET_REGISTRY || "0x1a9d0d28a0422f26d31be72edc6f13ea4371e11b";
+  const LICENSING_MODULE = process.env.LICENSING_MODULE || "0x5a7d9fa17de09350f481a53b470d798c1c1bab89";
+
+  console.log("📡 Using Story Protocol Addresses:");
+  console.log("   IP Asset Registry:", IP_ASSET_REGISTRY);
+  console.log("   Licensing Module:", LICENSING_MODULE);
+  console.log("");
 
   // Deploy AudiobookNFT
   console.log("📚 Deploying AudiobookNFT contract...");
@@ -46,14 +51,14 @@ async function main() {
   console.log("1. Update backend/.env with NFT_CONTRACT_ADDRESS:", nftAddress);
   console.log("2. Update backend/.env with STORY_HELPER_ADDRESS:", helperAddress);
   console.log("3. Verify contracts on explorer (optional):");
-  console.log("   npx hardhat verify --network odyssey", nftAddress);
-  console.log("   npx hardhat verify --network odyssey", helperAddress, IP_ASSET_REGISTRY, LICENSING_MODULE);
+  console.log("   npx hardhat verify --network aeneid", nftAddress);
+  console.log("   npx hardhat verify --network aeneid", helperAddress, IP_ASSET_REGISTRY, LICENSING_MODULE);
   console.log("\n✨ Your audiobook platform is ready for Story Protocol!\n");
 
   // Save deployment info
   const deploymentInfo = {
-    network: "odyssey",
-    chainId: 1516,
+    network: "aeneid",
+    chainId: 1315,
     deployer: deployer.address,
     timestamp: new Date().toISOString(),
     contracts: {
